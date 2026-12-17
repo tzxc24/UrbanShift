@@ -1,0 +1,19 @@
+Map verified: 53692 street source features, 77 communities
+PNG, SVG and PDF verified: 01_pipeline
+PNG, SVG and PDF verified: 02_principle
+PNG, SVG and PDF verified: 03_trajectory
+PNG, SVG and PDF verified: 04_spatial
+PNG, SVG and PDF verified: 05_density
+PNG, SVG and PDF verified: 06_clusters
+PNG, SVG and PDF verified: 07_density3d
+PNG, SVG and PDF verified: 08_bandwidth_maps
+PNG, SVG and PDF verified: 09_bandwidth_counts
+PNG, SVG and PDF verified: 10_bandwidth_metrics
+PNG, SVG and PDF verified: 11_algorithms
+PNG, SVG and PDF verified: 12_temporal
+PNG, SVG and PDF verified: 13_ranking
+PNG, SVG and PDF verified: 14_runtime
+PNG, SVG and PDF verified: 15_speedup
+PNG, SVG and PDF verified: 16_gaussian
+PNG, SVG and PDF verified: 17_profile
+PNG, SVG and PDF verified: 18_resources

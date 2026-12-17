@@ -1,0 +1,169 @@
+{
+  "dataset": "Traffic Crashes - Crashes",
+  "id": "85ca-t3if",
+  "attribution": "City of Chicago",
+  "source": "https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if/about_data",
+  "api": [
+    "https://data.cityofchicago.org/resource/85ca-t3if.json",
+    "https://data.cityofchicago.org/resource/85ca-t3if.csv"
+  ],
+  "query": {
+    "$where": "crash_date >= '2025-01-01T00:00:00' AND crash_date < '2026-01-01T00:00:00'",
+    "$order": "crash_date ASC, crash_record_id ASC",
+    "$limit": 10000
+  },
+  "started_utc": "2026-12-15T15:57:00+00:00",
+  "completed_utc": "2026-12-15T15:59:55+00:00",
+  "rows_updated_at": 1797268999,
+  "fields": [
+    "crash_record_id",
+    "crash_date_est_i",
+    "crash_date",
+    "posted_speed_limit",
+    "traffic_control_device",
+    "device_condition",
+    "weather_condition",
+    "lighting_condition",
+    "first_crash_type",
+    "trafficway_type",
+    "lane_cnt",
+    "alignment",
+    "roadway_surface_cond",
+    "road_defect",
+    "report_type",
+    "crash_type",
+    "intersection_related_i",
+    "private_property_i",
+    "hit_and_run_i",
+    "damage",
+    "date_police_notified",
+    "prim_contributory_cause",
+    "sec_contributory_cause",
+    "street_no",
+    "street_direction",
+    "street_name",
+    "beat_of_occurrence",
+    "photos_taken_i",
+    "statements_taken_i",
+    "dooring_i",
+    "work_zone_i",
+    "work_zone_type",
+    "workers_present_i",
+    "num_units",
+    "crash_month",
+    "most_severe_injury",
+    "injuries_total",
+    "injuries_fatal",
+    "injuries_incapacitating",
+    "injuries_non_incapacitating",
+    "injuries_reported_not_evident",
+    "injuries_no_indication",
+    "injuries_unknown",
+    "crash_hour",
+    "crash_day_of_week",
+    "idot_control_no",
+    "latitude",
+    "longitude",
+    "location"
+  ],
+  "probe_format": "json",
+  "official_count": 109120,
+  "verified_count": 109120,
+  "rows": 109120,
+  "unique_ids": 109120,
+  "duplicates": 0,
+  "monthly": [
+    8221,
+    7764,
+    8739,
+    8920,
+    10104,
+    10102,
+    9828,
+    10193,
+    9043,
+    9054,
+    8525,
+    8627
+  ],
+  "pages": [
+    {
+      "offset": 0,
+      "format": "json",
+      "downloaded": "2026-12-15T15:57:20+00:00",
+      "sha256": "cb345679c8644b86c900ba8136a788a50141e2e0b9fcf9989c2b42253bdd6222",
+      "size": 10000
+    },
+    {
+      "offset": 10000,
+      "format": "json",
+      "downloaded": "2026-12-15T15:58:16+00:00",
+      "sha256": "23103d40a370cbd06bbb56507effbf88d0a874480cb26a4b51db00b1cef46dd1",
+      "size": 10000
+    },
+    {
+      "offset": 20000,
+      "format": "json",
+      "downloaded": "2026-12-15T15:57:46+00:00",
+      "sha256": "a7cadf6f69a780485df6723f4606c984fa01c1714a88ba5cb4096a730046c050",
+      "size": 10000
+    },
+    {
+      "offset": 30000,
+      "format": "json",
+      "downloaded": "2026-12-15T15:58:10+00:00",
+      "sha256": "ea768277797f4feee0aa8f9a65fcc13f112b25a8051dd05796374b394beee3e1",
+      "size": 10000
+    },
+    {
+      "offset": 40000,
+      "format": "json",
+      "downloaded": "2026-12-15T15:58:43+00:00",
+      "sha256": "57b7ac7b182f79f9b27987c5b41be94516149cec225a683021df45b748e8ff32",
+      "size": 10000
+    },
+    {
+      "offset": 50000,
+      "format": "json",
+      "downloaded": "2026-12-15T15:58:50+00:00",
+      "sha256": "6d17b1d96786d1db338eff3dcae84d21d8b5d9ade06cf081dc34c3a28dacbff8",
+      "size": 10000
+    },
+    {
+      "offset": 60000,
+      "format": "json",
+      "downloaded": "2026-12-15T15:59:15+00:00",
+      "sha256": "e9eeea56d34b45e2c5602d02990785f77550017cd93fc83d3a0b0dd9bc9b7868",
+      "size": 10000
+    },
+    {
+      "offset": 70000,
+      "format": "json",
+      "downloaded": "2026-12-15T15:59:14+00:00",
+      "sha256": "31f17d5c5b38d8fe1d9968604858ea75b43dba9a249bc597e8e59a934a37577a",
+      "size": 10000
+    },
+    {
+      "offset": 80000,
+      "format": "json",
+      "downloaded": "2026-12-15T15:59:15+00:00",
+      "sha256": "87135ab04d2d2ea7f384b1d46872e1f9da5ab42447f3ffcbacc2efe3e5db233d",
+      "size": 10000
+    },
+    {
+      "offset": 90000,
+      "format": "json",
+      "downloaded": "2026-12-15T15:59:33+00:00",
+      "sha256": "ae72ce3de8742d7b5581dcaf6f8d2c872e72526369b8c109bf874aa3f303cf65",
+      "size": 10000
+    },
+    {
+      "offset": 100000,
+      "format": "json",
+      "downloaded": "2026-12-15T15:59:27+00:00",
+      "sha256": "7c59a50c729141e5a27f4fc43a8ecc70cb01fb244ac3544577d0c55a1006282d",
+      "size": 9120
+    }
+  ],
+  "sha256": "4d2b2c2f4d0a0cff49617bf611005df19de0fbc30cd70befb163cb833d9ef5a9"
+}
