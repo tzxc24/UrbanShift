@@ -1,0 +1,13 @@
+2026-12-15 23:57:09,325 INFO probe via json, 49 official fields, count=109120 revision=1797268999
+2026-12-15 23:57:20,881 INFO offset=0 rows=10000 via json
+2026-12-15 23:57:47,019 INFO offset=20000 rows=10000 via json
+2026-12-15 23:58:10,683 INFO offset=30000 rows=10000 via json
+2026-12-15 23:58:16,433 INFO offset=10000 rows=10000 via json
+2026-12-15 23:58:43,960 INFO offset=40000 rows=10000 via json
+2026-12-15 23:58:50,901 INFO offset=50000 rows=10000 via json
+2026-12-15 23:59:14,646 INFO offset=70000 rows=10000 via json
+2026-12-15 23:59:16,071 INFO offset=80000 rows=10000 via json
+2026-12-15 23:59:16,172 INFO offset=60000 rows=10000 via json
+2026-12-15 23:59:28,043 INFO offset=100000 rows=9120 via json
+2026-12-15 23:59:33,604 INFO offset=90000 rows=10000 via json
+2026-12-15 23:59:55,378 INFO verified 109120 IDs, 12 months, sha256=4d2b2c2f4d0a0cff49617bf611005df19de0fbc30cd70befb163cb833d9ef5a9

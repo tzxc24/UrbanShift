@@ -1,0 +1,62 @@
+{
+  "frames": 8,
+  "seconds_per_loop": 34,
+  "states": [
+    {
+      "seconds": 6,
+      "state": "heat"
+    },
+    {
+      "seconds": 2,
+      "state": "scatter"
+    },
+    {
+      "seconds": 3,
+      "state": "pillars"
+    },
+    {
+      "seconds": 4,
+      "state": "Ontario St"
+    },
+    {
+      "seconds": 4,
+      "state": "Michigan Ave"
+    },
+    {
+      "seconds": 3,
+      "state": "parameters h=500"
+    },
+    {
+      "seconds": 4,
+      "state": "本机重算 · 107,967 条 · h = 750 m"
+    },
+    {
+      "seconds": 8,
+      "state": "overview"
+    }
+  ],
+  "parameters": {
+    "n": 107967,
+    "bandwidth": 750,
+    "max_iter": 300,
+    "tol": 0.5,
+    "workers": 4,
+    "grid": true,
+    "comparison": false,
+    "eps": null,
+    "min_samples": null,
+    "k": null
+  },
+  "metrics": {
+    "n": 107967,
+    "clusters": 242,
+    "noise_ratio": 0.0,
+    "silhouette": 0.37581177792088083,
+    "calinski_harabasz": 136841.43001638705,
+    "davies_bouldin": 0.7691468494414713,
+    "silhouette_n": 2000,
+    "seconds": 0.8154683000175282,
+    "capped": 0,
+    "max_steps": 62
+  }
+}
