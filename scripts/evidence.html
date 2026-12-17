@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先去哪里排查？ · UrbanShift</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#0a2c46;background:#f1f5f6;font:16px/1.55 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1490px;margin:auto;padding:22px 4vw 16px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+header strong{color:#08796e;font-size:17px;letter-spacing:.03em}header span{font-size:14px;color:#466178}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,2.2vw,36px);line-height:1.3;margin-top:6px;letter-spacing:.01em}h2{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer;background:white;border:0;border-radius:6px;padding:10px 16px;font-weight:bold;transition:background .15s}
+button[aria-pressed=true]{color:#fff;background:#006e68}button:focus-visible{outline:3px solid orange;outline-offset:2px}button:hover{box-shadow:inset 0 0 0 2px #0ca791}
+.toggle{display:inline-flex;padding:4px;background:#fff;box-shadow:0 1px 3px #002c411c;border:1px solid #cfdddf;border-radius:9px;gap:2px}
+.layout{display:grid;grid-template-columns:1.45fr 1fr;box-shadow:0 7px 23px #14394f0a;background:white;border-radius:13px;overflow:hidden}
+figure{margin:0;background:#082239;color:white;display:flex;flex-direction:column;padding:20px 24px 14px;gap:8px}
+.maphead,.source,.label,.legend{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.maphead b{color:#7af1d4;font-size:23px;margin-right:7px}
+.maphead>div{display:flex;align-items:center;gap:4px}
+.maphead button{font-size:14px;padding:7px 11px;color:#b4cdda;background:#18374f}
+.maphead button[aria-pressed=true]{background:#c6f9ee;color:#113146}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.map{position:relative;flex:1;min-height:305px}
+.legend{justify-content:flex-start;font-size:13px;color:#c0d5e1;gap:16px;flex-wrap:wrap}.legend span:before{content:"";margin-right:6px;display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffb659}.legend span:nth-child(2):before{background:#45dbc7}.legend span:last-child:before{background:transparent;border:1px solid white;box-shadow:none}
+aside{padding:24px clamp(19px,2vw,32px);display:flex;flex-direction:column;gap:15px}
+.kicker{color:#007770;font-weight:700}.count{font-size:42px;color:#0a2c46;line-height:1.15;margin:6px 0;font-weight:800}
+.count small{font-size:18px;font-weight:600}
+p{font-size:15px;color:#456076}
+.table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+th,td{padding:8px 9px;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{font-weight:400;color:#536e81;font-size:14px;border-bottom:1px solid #d9e5e8}
+tr.on td{color:#006f6b;background:#e2f6f1;font-weight:bold}td.hi{text-decoration:underline;text-underline-offset:5px;text-decoration-color:#0ba287;text-decoration-thickness:2px}
+.chart{border-top:1px solid #d9e5e8;padding-top:12px}
+#bars{height:63px;display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;margin:9px 0 0}
+#bars i{background:#b3d9d9;border-radius:2px 2px 0 0}#bars i.max{background:#00766c}
+#bars i:hover{background:#e69939}.label{font-size:12px;color:#496578;border-top:1px solid #bacfd8;padding-top:4px}
+.source{font-size:12.5px;color:#5c7485;align-items:flex-start;padding:13px 0 8px;gap:18px}.source span{flex:1}.source span:last-child{text-align:right}
+details{font-size:13px;color:#517080}summary{cursor:pointer}
+@media(max-width:1000px){.layout{grid-template-columns:1.2fr 1fr}.maphead{align-items:start;flex-wrap:wrap}figure{padding:15px}main{padding:16px 2vw}header{gap:12px;flex-wrap:wrap}.maphead button{font-size:13px}.toggle button{font-size:14px}header span{display:none}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.map{min-height:300px}main{padding:15px}.source{display:block}.source span{display:block;margin-bottom:5px}.source span:last-child{text-align:left}aside{gap:12px}.legend{gap:8px;font-size:11px}.maphead b{font-size:19px}.toggle button{padding:9px 11px}#bars{height:58px}th,td{padding:7px 5px}}
+
+section{background:white;border:1px solid #dce5e9;border-radius:12px;margin:10px 0;padding:17px 22px}
+.controls,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.controls h2{font-size:19px}.tools input,.tools select{color:inherit;background:#fff;font:inherit;font-size:14px;border:1px solid #abc0cc;border-radius:6px;padding:8px 10px}
+.tools input{width:205px}.tools button,.go{background:#e4f4f2;color:#00665e;padding:7px 11px;font-size:14px}
+#total{font-size:14px;color:#536e81;font-weight:normal} .scroll{overflow:auto;max-height:351px;margin:10px 0 8px}
+#ranking th{position:sticky;top:0;background:#f1f6f8;z-index:1;font-weight:bold}
+#ranking tr:not(.on):hover{background:#f4faf9}#ranking tr{cursor:pointer}
+#ranking td{padding:6px 9px;border-bottom:1px solid #e3ebef}
+#ranking td:nth-child(2),#ranking th:nth-child(2){text-align:left}
+#ranking button{font-size:14px;padding:4px 10px;background:#e7f3f4;color:#005f5c}
+#ranking tr.on button{background:#006d64;color:#fff}
+#ranking .chosen{font-weight:700;color:#006d64}
+#rule{font-size:14px}.fine{font-size:13px;color:#516879}
+#num{display:block;min-height:20px;margin-top:5px;font-size:13px;color:#516879}
+.go{margin-left:9px;border:1px solid #afcfcc}.maphead>div{flex-shrink:0}
+figure,aside,.layout{min-width:0}.maphead{flex-wrap:wrap}
+#bars i{min-height:0;position:relative}
+#bars i:focus-visible{outline:2px solid #e69939}
+#bars i:hover::after,#bars i:focus-visible::after{position:absolute;content:attr(aria-label);bottom:100%;white-space:nowrap;color:white;background:#0c3049;padding:3px 7px;z-index:3;right:0;border-radius:4px;font-style:normal;font-size:13px}
+#bars i:nth-child(-n+8)::after{left:0;right:auto}
+@media(max-height:800px) and (min-width:1001px){main{padding:14px 3vw 8px}header{margin-bottom:12px}aside{padding:17px 23px;gap:11px}.source{padding:9px 0}.count{font-size:37px}#bars{height:53px}th,td{padding:6px}.chart h2{font-size:17px}figure{padding:17px 22px 12px}}
+@media(max-width:880px){.tools input{width:100%}section{padding:14px}header{flex-direction:column;align-items:start}header>div:last-child{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.go{margin:0}.source{font-size:12px}.chart h2{font-size:16px}aside{padding:17px}h1{font-size:23px}.count{font-size:33px}}
+@media(max-width:550px){main{padding:10px}.map{min-height:255px}.maphead{gap:5px}.go{font-size:12px;padding:8px}.toggle button{padding:7px 8px}.legend{gap:5px}.legend span{font-size:11px}.table,.table th{font-size:13px}.table td,.table th{padding:6px 4px}aside{padding:12px}.source span{font-size:11.5px}}
+</style>
+<main><header><div><strong>UrbanShift　<span>第32组　芝加哥 2025 年事故记录</span></strong><h1>今天只能去一处，先查哪里？</h1></div>
+<div><div class="toggle" role="group" aria-label="选择排查目标"><button data-r="1">按事故数选</button><button data-r="3">按已报伤亡选</button></div><button class="go" id="find">全部区域 ↓</button></div></header>
+<div class="layout"><figure>
+<div class="maphead"><span id="heading"></span><div role="group" aria-label="选择显示范围"><button data-filter="one">只看最常见路名</button><button data-filter="all">看整个区域</button></div></div>
+<div class="map"><canvas role="img"></canvas></div>
+<figcaption class="legend"><span id="street"></span><span id="others"></span><span>聚类中心</span></figcaption></figure>
+<aside aria-live="polite"><div><div class="kicker" id="question"></div><div class="count" id="count"></div><p id="why"></p><span id="num"></span></div>
+<div><table class="table"><thead><tr><th>平台序号</th><th>事故数</th><th>已报伤亡</th><th>路名数</th></tr></thead><tbody></tbody></table></div>
+<p id="rule"></p>
+<div class="chart"><h2 id="hour"></h2><div id="bars"></div><div class="label"><span>0 时</span><span>6 时</span><span>12 时</span><span>18 时</span><span>23 时</span></div></div>
+</aside></div>
+<div class="source"><span>芝加哥市开放数据，带宽 500 米。同一坐标可有多起事故。2016 年底图仅供定位。</span><span>已报伤亡含死亡，缺报值不计入合计。缺少车流量，无法比较每车次风险。</span></div>
+<section id="regions">
+<div class="controls"><h2>排查候选清单　<span id="total"></span></h2>
+<div class="tools"><input id="search" type="search" placeholder="输入区域号或常见路名" aria-label="按区域号或常见路名搜索">
+<select aria-label="清单排序" id="order"><option value="fr">按事故数排名</option><option value="ir">按已报伤亡排名</option></select>
+<button id="reset">重置</button></div></div>
+<div class="scroll"><table class="table" id="ranking"><thead><tr>
+<th>区域</th><th>最常见路名</th><th>事故数（起）</th><th>事故数排名</th><th>已报伤亡（人）</th><th>伤亡人数排名</th><th>缺报（起）</th><th>路名数</th>
+</tr></thead><tbody></tbody></table></div>
+<p class="fine">点选区域即可在上方查看事故位置。平台序号保持不变，同值并列。聚类中心只供定位，排查前请核对实际路段。</p></section><details><summary>查看统计方法与数据来源</summary>2025 年全年记录中有 <span id="nall"></span> 起事故具备有效坐标。Mean Shift 按经纬度投影后的米制坐标（EPSG 26916）分成 <span id="nreg"></span> 个区域。按事故数依次编号，页面默认比较两项排名的首位，也可在清单点选任一区域。地图以米制坐标作图，按区域自动缩放。区域内按去除首尾空格的非空路名统计，按芝加哥当地时间汇总小时分布。已报伤亡包括死亡人数。图中路名仅用作定位参照，所在区域的事故数和伤亡数不能归到单条道路名下。事故数据集 85ca-t3if，道路数据集 6imu-meau。<br><br><!-- NOTICE --></details></main>
+<script>
+const [areas,geo]=/*DATA*/;
+const q=s=>document.querySelector(s), fmt=n=>n.toLocaleString('en-US');let rank=1,filter='one';
+const list=Object.values(areas), leaders=['fr','ir'].map(k=>list.find(v=>v[k]===1).number);
+rank=leaders[0];
+// The overview passes a display rank, not the zero-based cluster ID.
+const selected=Number(new URLSearchParams(location.search).get('region'));
+if(Number.isInteger(selected)&&areas[selected]){
+ rank=selected;
+ filter='all';
+ if(rank===leaders[1])q('#order').value='ir';
+}
+q('#nall').textContent=fmt(list.reduce((n,v)=>n+v.n,0));q('#nreg').textContent=list.length;
+document.querySelectorAll('[data-r]').forEach((b,i)=>{b.dataset.r=leaders[i]});
+const paths={};
+for(const layer of ['roads','major','rivers']){
+  const path=new Path2D();
+  for(const road of geo[layer])road.forEach(([x,y],i)=>i?path.lineTo(x-440000,4630000-y):path.moveTo(x-440000,4630000-y));
+  paths[layer]=path;
+}
+function draw(){
+ const v=areas[rank],canvas=q('canvas'),w=canvas.clientWidth,h=canvas.clientHeight,k=window.devicePixelRatio||1;
+ canvas.width=w*k;canvas.height=h*k;const c=canvas.getContext('2d');c.scale(k,k);
+ const xs=v.points.map(p=>p[0]),ys=v.points.map(p=>p[1]);
+ const minX=Math.min(0,...xs),maxX=Math.max(0,...xs),minY=Math.min(0,...ys),maxY=Math.max(0,...ys);
+ const scale=Math.min((w-65)/Math.max(450,maxX-minX),(h-58)/Math.max(450,maxY-minY));
+ if(scale<=0)return;
+ const X=x=>w/2+scale*(x-(minX+maxX)/2),Y=y=>h/2-scale*(y-(minY+maxY)/2);
+ c.save();c.translate(X(0)-(v.xy[0]-440000)*scale,Y(0)-(4630000-v.xy[1])*scale);c.scale(scale,scale);
+ for(const [layer,color,width] of [['rivers','#124766',8],['roads','#1f4059',1.3],['major','#36556d',2.2]]){
+  c.strokeStyle=color;c.lineWidth=width/scale;c.stroke(paths[layer]);
+ }
+ c.restore();
+ const dot=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill()};
+ for(const type of [0,1]){
+  if(!type&&filter==='one')continue;
+  c.fillStyle=type?'rgba(255,180,82,.91)':'rgba(66,228,204,.72)';
+  for(const [x,y,t] of v.points) if(t===type)dot(X(x),Y(y),type?3.2:2.2);
+ }
+ let x=X(0),y=Y(0);
+ c.beginPath();c.arc(x,y,7,0,Math.PI*2);c.strokeStyle='#082239';c.lineWidth=4;c.stroke();c.strokeStyle='#fff';c.lineWidth=1.7;c.stroke();
+ c.font='bold 12px Arial';c.fillText('N',w-15,20);c.fillText('↑',w-14,35);
+ const dist=[50,100,200,250,500,1000,2000,5000].filter(d=>d*scale<w*.28).pop()||50;
+ c.lineWidth=2;c.beginPath();c.moveTo(3,h-8);c.lineTo(3+scale*dist,h-8);c.stroke();c.fillText(dist+' m',3,h-15);
+}
+function render(){
+ const v=areas[rank],all=filter==='all',n=all?v.n:v.common;
+ document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===rank));
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
+ q('#heading').innerHTML='<b>'+rank+' 号区域</b> '+fmt(n)+' 起';
+ q('#street').textContent=v.name+'　'+v.common+' 起';
+ q('#others').textContent=all?'其他路名　'+fmt(v.n-v.common)+' 起':'其他路名已隐藏';
+ q('canvas').setAttribute('aria-label',rank+'号区域中'+(all?'全部事故':v.name+'的事故')+'，共'+n+'起');
+ q('#question').textContent=all?'按位置汇总，覆盖 '+v.names+' 个路名':'这个区域最常见的路名是 '+v.name;
+ q('#count').innerHTML=fmt(n)+' <small>起'+(all?'事故':'，占区域事故的 '+(v.common/v.n*100).toFixed(1)+'%')+'</small>';
+ q('#why').textContent=all?v.name+' 有 '+fmt(v.common)+' 起，其余 '+fmt(v.n-v.common)+' 起分散在另外 '+(v.names-1)+' 个路名下。':'同一区域共有 '+fmt(v.n)+' 起事故。点击“看整个区域”，查看其余 '+fmt(v.n-v.common)+' 起的位置。';
+ if(v.names===1)q('#why').textContent='这个区域只有一个路名。'+(v.n===1?'本次仅记录 1 起事故，无法判断是否频发。':'请放大原系统地图，核对同一路名下的具体位置。');
+ q('#num').textContent='中心 '+v.lat.toFixed(5)+'°N, '+Math.abs(v.lon).toFixed(5)+'°W　缺报伤亡 '+v.miss+' 起';
+ q('aside tbody').innerHTML=[...new Set([ ...leaders,rank ])].map(i=>'<tr class="'+(rank===i?'on':'')+'"><td>'+i+' 号</td><td class="'+(rank===i&&i===leaders[0]?'hi':'')+'">'+fmt(areas[i].n)+' 起</td><td class="'+(rank===i&&i===leaders[1]?'hi':'')+'">'+areas[i].inj+' 人</td><td>'+areas[i].names+' 个</td></tr>').join('');
+ const a=areas[leaders[0]],b=areas[leaders[1]];
+ q('#rule').textContent=rank===a.number?'按事故总数，'+rank+' 号在 '+list.length+' 个区域中排第一。若更关注已报伤亡人数，第一站会变吗？':
+ rank===b.number?'按已报伤亡人数，'+rank+' 号排第一。比 '+a.number+' 号少 '+fmt(a.n-b.n)+' 起事故，已报伤亡多 '+(b.inj-a.inj)+' 人。':
+ '全市事故数排名第 '+v.fr+'，'+(v.ir?'已报伤亡人数排名第 '+v.ir+'。':'全部记录缺报伤亡人数。')+'上表按整个区域汇总。';
+ const hours=Array(24).fill(0);for(const p of v.points)if(all||p[2])hours[p[3]]++;
+ const peak=Math.max(...hours),hr=hours.indexOf(peak);
+ const peaks=hours.filter(a=>a===peak).length;
+ q('#hour').textContent=(all?'全区':'所选路名')+(peaks===1?'在 '+hr+' 时事故最多，全年 '+peak+' 起':'有 '+peaks+' 个小时段并列最多，各 '+peak+' 起');
+ q('#bars').innerHTML=hours.map((a,i)=>'<i tabindex="0" aria-label="'+i+' 时共 '+a+' 起" class="'+(a===peak?'max':'')+'" style="height:'+a/Math.max(peak,1)*100+'%"></i>').join('');
+ draw()
+}
+
+function fillTable(){
+ const key=q('#order').value, term=q('#search').value.trim().toUpperCase();
+ const rows=list.filter(v=>!term||(/^\d+$/.test(term)?v.number===Number(term):v.name.toUpperCase().includes(term)))
+    .sort((a,b)=>((a[key]||Infinity)-(b[key]||Infinity))||a.number-b.number);
+ q('#total').textContent=rows.length+' / '+list.length+' 个区域';
+ const body=q('#ranking tbody');body.replaceChildren();
+ for(const v of rows){
+  const row=body.insertRow();row.dataset.id=v.number;row.classList.toggle('on',v.number===rank);
+  const b=document.createElement('button');b.textContent=v.number+' 号';row.insertCell().append(b);
+  for(const [k,val] of [['name',v.name],['n',fmt(v.n)],['fr',v.fr],['inj',v.ir?v.inj:'缺报'],['ir',v.ir||'—'],['miss',v.miss],['names',v.names]]){
+   const cell=row.insertCell();cell.textContent=val;cell.classList.toggle('chosen',k===key);
+  }
+ }
+ if(!rows.length){const cell=body.insertRow().insertCell();cell.colSpan=8;cell.textContent='没有相符的区域，请输入平台序号或英文常见路名。'}
+ q('.scroll').scrollTop=0;
+}
+function showRegion(n){
+ rank=n;filter='all';render();fillTable();window.scrollTo(0,0);
+}
+q('#find').onclick=()=>{q('#regions').scrollIntoView();q('#search').focus({preventScroll:true})};
+q('#ranking tbody').onclick=e=>{const row=e.target.closest('[data-id]');if(row)showRegion(+row.dataset.id)};
+q('#search').oninput=fillTable;q('#order').onchange=fillTable;
+q('#reset').onclick=()=>{q('#search').value='';q('#order').value='fr';fillTable()};
+document.querySelectorAll('[data-r]').forEach((b,i)=>b.onclick=()=>{q('#order').value=i?'ir':'fr';q('#search').value='';showRegion(+b.dataset.r)});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+new ResizeObserver(draw).observe(q('.map'));render();fillTable();
+</script></html>
