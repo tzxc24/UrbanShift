@@ -1,0 +1,86 @@
+﻿{
+    "voice":  "Microsoft Huihui Desktop - Chinese (Simplified)",
+    "rate":  0,
+    "measured_speech_seconds":  414.6,
+    "planned_seconds":  480,
+    "rows":  [
+                 {
+                     "page":  1,
+                     "planned":  20,
+                     "reference":  19.1,
+                     "gap":  0.9
+                 },
+                 {
+                     "page":  2,
+                     "planned":  55,
+                     "reference":  42.4,
+                     "gap":  12.6
+                 },
+                 {
+                     "page":  3,
+                     "planned":  36,
+                     "reference":  29,
+                     "gap":  7
+                 },
+                 {
+                     "page":  4,
+                     "planned":  43,
+                     "reference":  39.3,
+                     "gap":  3.7
+                 },
+                 {
+                     "page":  5,
+                     "planned":  37,
+                     "reference":  33.9,
+                     "gap":  3.1
+                 },
+                 {
+                     "page":  6,
+                     "planned":  30,
+                     "reference":  25,
+                     "gap":  5
+                 },
+                 {
+                     "page":  7,
+                     "planned":  44,
+                     "reference":  37.4,
+                     "gap":  6.6
+                 },
+                 {
+                     "page":  8,
+                     "planned":  44,
+                     "reference":  38,
+                     "gap":  6
+                 },
+                 {
+                     "page":  9,
+                     "planned":  30,
+                     "reference":  23.2,
+                     "gap":  6.8
+                 },
+                 {
+                     "page":  10,
+                     "planned":  38,
+                     "reference":  33.7,
+                     "gap":  4.3
+                 },
+                 {
+                     "page":  11,
+                     "planned":  39,
+                     "reference":  37.1,
+                     "gap":  1.9
+                 },
+                 {
+                     "page":  12,
+                     "planned":  34,
+                     "reference":  28.6,
+                     "gap":  5.4
+                 },
+                 {
+                     "page":  13,
+                     "planned":  30,
+                     "reference":  27.9,
+                     "gap":  2.1
+                 }
+             ]
+}

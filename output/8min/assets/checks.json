@@ -1,0 +1,35 @@
+{
+  "slides": 13,
+  "seconds": 480,
+  "manual": true,
+  "notes_and_word_match": true,
+  "photo_slides": [
+    9
+  ],
+  "executed_notebook_cells_on": [
+    5,
+    7
+  ],
+  "embedded_gif": [
+    {
+      "page": 6,
+      "frames": 53,
+      "seconds": 30.0
+    },
+    {
+      "page": 12,
+      "frames": 8,
+      "seconds": 34.0
+    }
+  ],
+  "native_table_pages": [
+    2,
+    3,
+    9,
+    11
+  ],
+  "native_chart_pages": [
+    10
+  ],
+  "synthetic_speech_seconds": 414.6
+}
