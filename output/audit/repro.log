@@ -1,0 +1,165 @@
+[1/5] Verifying local snapshot or downloading missing data
+2026-12-16 00:07:40,489 INFO local CSV integrity verified, using snapshot. --refresh requests a new snapshot
+Verified cached Chicago basemap
+[2/5] Cleaning and projecting records
+2026-12-16 00:07:41,702 missing_id removed=0 remaining=109120
+2026-12-16 00:07:41,729 duplicate_id removed=0 remaining=109120
+2026-12-16 00:07:41,765 invalid_date_or_year removed=0 remaining=109120
+2026-12-16 00:07:41,885 missing_coordinate removed=1142 remaining=107978
+2026-12-16 00:07:41,918 outside_bbox removed=11 remaining=107967
+2026-12-16 00:07:42,642 training=107967 sha256=d77ad2e4debe911af565b55fe18bd31774adea28ae246794c1e4bad9513c4828
+[3/5] Running six experiments
+2026-12-16 00:07:44,857 Run parameters {'started_utc': '2026-12-15T16:07:44.761108+00:00', 'seed': 32, 'hardware': {'cpu': 'Intel(R) Core(TM) Ultra 7 265K', 'physical_cores': 20, 'logical_cores': 20, 'memory_bytes': 25229930496, 'platform': 'Windows-11-10.0.26300-SP0', 'python': '3.13.13', 'versions': {'numpy': '2.5.5', 'scipy': '1.18.1', 'pandas': '3.1.2', 'scikit-learn': '1.10.0', 'pyproj': '3.8.0', 'psutil': '7.2.2'}}, 'n': 107967, 'training_sha256': 'd77ad2e4debe911af565b55fe18bd31774adea28ae246794c1e4bad9513c4828', 'features': ['x_m', 'y_m'], 'crs': 'EPSG:26916', 'units': 'm', 'algorithm': 'Mean Shift V2', 'kernel': 'flat', 'bandwidth': 500, 'bandwidths': [100, 200, 300, 500, 750, 1000, 1500, 2000], 'tol': 0.5, 'max_iter': 300, 'workers': 4, 'grid': True, 'cluster_all': True, 'seeds': 'one center per occupied h-by-h grid cell, origin (0,0), nearest even', 'update': 'neighbors at distance <= h; arithmetic mean; stop at shift <= 0.001*h', 'merge': 'descending (final window count,x,y); suppress candidates <=h apart', 'assignment': 'nearest retained mode; exact ties prefer the earlier mode in V1/V2', 'export': 'After timing, omit unoccupied modes and renumber surviving modes without gaps.', 'kmeans': {'init': 'k-means++', 'n_init': 1, 'max_iter': 300, 'algorithm': 'lloyd'}, 'dbscan': {'eps': 100, 'min_samples': 15, 'algorithm': 'kd_tree'}, 'metrics': 'Ignore -1 noise for all internal metrics. CH/DB use all eligible rows. Silhouette uses up to 2000 seeded query points against all eligible rows. Blank scores indicate undefined metrics.', 'time_groups': 'Local time day [06,18), night otherwise, am [07,10), pm [16,19); weekday Monday-Friday; month and weather from each crash.', 'gaussian': {'means': [[-900, -400], [900, -400], [0, 1000]], 'sigma': 165, 'n_per_group': 160, 'bandwidth': 500}, 'benchmark': {'minimum_repeats': 3, 'minimum_cumulative_seconds': 0.2, 'sample': 'prefix of numpy default_rng(32).permutation(n)', 'seconds': 'median fit time including seeds, merge and assignment', 'speedup': 'V1 seconds / current seconds, same rows, bandwidth=500', 'cpu_percent': 'process CPU time / elapsed / logical cores * 100', 'peak_mb': 'peak process RSS (MiB), sampled every 10 ms and endpoints', 'OMP_NUM_THREADS': 1, 'BLAS_threads': 1}}
+2026-12-16 00:07:44,921 Validation gaussian [{'dataset': 'gaussian', 'version': 'V1', 'n': 480, 'clusters': 3, 'seconds': 0.0020451000018510967, 'ari_vs_v3': 1.0, 'ari_vs_truth': 1.0, 'n_seeds': 18, 'max_steps': 5}, {'dataset': 'gaussian', 'version': 'V2', 'n': 480, 'clusters': 3, 'seconds': 0.0050645000010263175, 'ari_vs_v3': 1.0, 'ari_vs_truth': 1.0, 'n_seeds': 18, 'max_steps': 5}, {'dataset': 'gaussian', 'version': 'V3', 'n': 480, 'clusters': 3, 'seconds': 0.04673470000852831, 'ari_vs_v3': 1.0, 'ari_vs_truth': 1.0, 'n_seeds': 18, 'max_steps': 5}]
+2026-12-16 00:07:46,477 Validation real_subset [{'dataset': 'real_subset', 'version': 'V1', 'n': 5000, 'clusters': 588, 'seconds': 0.2610405000159517, 'ari_vs_v3': 1.0, 'ari_vs_truth': None, 'n_seeds': 1587, 'max_steps': 28}, {'dataset': 'real_subset', 'version': 'V2', 'n': 5000, 'clusters': 588, 'seconds': 0.025090599985560402, 'ari_vs_v3': 1.0, 'ari_vs_truth': None, 'n_seeds': 1587, 'max_steps': 28}, {'dataset': 'real_subset', 'version': 'V3', 'n': 5000, 'clusters': 588, 'seconds': 1.2627991999906953, 'ari_vs_v3': 1.0, 'ari_vs_truth': None, 'n_seeds': 1587, 'max_steps': 28}]
+2026-12-16 00:07:47,030 Highest-volume clusters
+ rank  cluster_id           x_m          y_m  latitude  longitude  count  injuries_total  injuries_total_missing  injuries_fatal  injuries_fatal_missing      street_name
+    1           0 447822.444698 4.638040e+06 41.892573 -87.628971   1889             297                       1               2                       1       ONTARIO ST
+    2           2 448461.063013 4.638584e+06 41.897514 -87.621321   1720             273                       1               1                       1 LAKE SHORE DR NB
+    3           1 448035.264685 4.637251e+06 41.885485 -87.626337   1674             337                       1               1                       1     MICHIGAN AVE
+    4           3 447881.544453 4.636393e+06 41.877747 -87.628114   1623             290                       1               0                       1     MICHIGAN AVE
+    5           4 446273.917238 4.637099e+06 41.883990 -87.647551   1378             283                       3               0                       3       HALSTED ST
+2026-12-16 00:07:47,744 Results {'algorithm': 'Mean Shift', 'bandwidth': 500, 'n': 107967, 'clusters': 607, 'noise_ratio': 0.0, 'silhouette': 0.40433003424495917, 'calinski_harabasz': 153657.61011431244, 'davies_bouldin': 0.7231288408462212, 'silhouette_n': 2000, 'seconds': 0.4665810000151396, 'max_size': 1889, 'median_size': 147.0, 'mean_size': 177.86985172981878, 'n_seeds': 2283, 'max_steps': 53, 'capped': 0, 'singletons': 7, 'empty_modes': 0}
+2026-12-16 00:07:49,835 Results {'algorithm': 'Mean Shift', 'bandwidth': 100, 'n': 107967, 'clusters': 10150, 'noise_ratio': 0.0, 'silhouette': 0.5312218896013012, 'calinski_harabasz': 357252.7208870621, 'davies_bouldin': 0.5396105399381642, 'silhouette_n': 2000, 'seconds': 0.33370319998357445, 'max_size': 213, 'median_size': 6.0, 'mean_size': 10.637142857142857, 'n_seeds': 25614, 'max_steps': 29, 'capped': 0, 'singletons': 1241, 'empty_modes': 11}
+2026-12-16 00:07:51,097 Results {'algorithm': 'Mean Shift', 'bandwidth': 200, 'n': 107967, 'clusters': 3308, 'noise_ratio': 0.0, 'silhouette': 0.45533021324990736, 'calinski_harabasz': 225479.493043402, 'davies_bouldin': 0.689619082095609, 'silhouette_n': 2000, 'seconds': 0.4495195000199601, 'max_size': 347, 'median_size': 21.0, 'mean_size': 32.638149939540504, 'n_seeds': 11050, 'max_steps': 36, 'capped': 0, 'singletons': 76, 'empty_modes': 0}
+2026-12-16 00:07:52,255 Results {'algorithm': 'Mean Shift', 'bandwidth': 300, 'n': 107967, 'clusters': 1456, 'noise_ratio': 0.0, 'silhouette': 0.4212466606789836, 'calinski_harabasz': 182689.4099025334, 'davies_bouldin': 0.7352743726344262, 'silhouette_n': 2000, 'seconds': 0.4344079000002239, 'max_size': 941, 'median_size': 53.5, 'mean_size': 74.15315934065934, 'n_seeds': 5653, 'max_steps': 43, 'capped': 0, 'singletons': 18, 'empty_modes': 0}
+2026-12-16 00:07:53,570 Results {'algorithm': 'Mean Shift', 'bandwidth': 750, 'n': 107967, 'clusters': 242, 'noise_ratio': 0.0, 'silhouette': 0.37581177792088083, 'calinski_harabasz': 136841.43001638705, 'davies_bouldin': 0.7691468494414713, 'silhouette_n': 2000, 'seconds': 0.6048643999965861, 'max_size': 5023, 'median_size': 386.0, 'mean_size': 446.14462809917353, 'n_seeds': 1089, 'max_steps': 62, 'capped': 0, 'singletons': 3, 'empty_modes': 0}
+2026-12-16 00:07:55,025 Results {'algorithm': 'Mean Shift', 'bandwidth': 1000, 'n': 107967, 'clusters': 148, 'noise_ratio': 0.0, 'silhouette': 0.35838544253191723, 'calinski_harabasz': 105788.50436142916, 'davies_bouldin': 0.7746551156852396, 'silhouette_n': 2000, 'seconds': 0.7266574999957811, 'max_size': 9561, 'median_size': 673.5, 'mean_size': 729.5067567567568, 'n_seeds': 652, 'max_steps': 71, 'capped': 0, 'singletons': 3, 'empty_modes': 0}
+2026-12-16 00:07:56,876 Results {'algorithm': 'Mean Shift', 'bandwidth': 1500, 'n': 107967, 'clusters': 58, 'noise_ratio': 0.0, 'silhouette': 0.32551755502271296, 'calinski_harabasz': 109555.7306925945, 'davies_bouldin': 0.8127585113352559, 'silhouette_n': 2000, 'seconds': 0.9393470999784768, 'max_size': 11069, 'median_size': 1637.0, 'mean_size': 1861.5, 'n_seeds': 320, 'max_steps': 78, 'capped': 0, 'singletons': 3, 'empty_modes': 0}
+2026-12-16 00:07:58,777 Results {'algorithm': 'Mean Shift', 'bandwidth': 2000, 'n': 107967, 'clusters': 31, 'noise_ratio': 0.0, 'silhouette': 0.3342787925140328, 'calinski_harabasz': 102787.14697450132, 'davies_bouldin': 0.8144513774236913, 'silhouette_n': 2000, 'seconds': 1.1739646999922115, 'max_size': 13137, 'median_size': 3180.0, 'mean_size': 3482.8064516129034, 'n_seeds': 198, 'max_steps': 90, 'capped': 0, 'singletons': 1, 'empty_modes': 0}
+2026-12-16 00:08:02,058 Results {'algorithm': 'K-means', 'bandwidth': None, 'n': 107967, 'clusters': 607, 'noise_ratio': 0.0, 'silhouette': 0.42556630221679176, 'calinski_harabasz': 209335.28898332012, 'davies_bouldin': 0.7261587886542827, 'silhouette_n': 2000, 'seconds': 2.2018269000109285, 'max_size': 690, 'median_size': 165.0, 'mean_size': 177.86985172981878, 'n_seeds': 0, 'max_steps': 25, 'capped': 0, 'singletons': 0, 'empty_modes': 0}
+2026-12-16 00:08:02,571 Results {'algorithm': 'DBSCAN', 'bandwidth': None, 'n': 107967, 'clusters': 981, 'noise_ratio': 0.291635407115137, 'silhouette': 0.3132061084098685, 'calinski_harabasz': 30476.128768917257, 'davies_bouldin': 0.5335054453016747, 'silhouette_n': 2000, 'seconds': 0.15611619999981485, 'max_size': 8859, 'median_size': 34.0, 'mean_size': 77.96126401630988, 'n_seeds': 0, 'max_steps': 0, 'capped': 0, 'singletons': 1, 'empty_modes': 0}
+2026-12-16 00:08:04,879 Temporal: 30 separate fits
+2026-12-16 00:08:05,130 Benchmark {'version': 'V1', 'n': 1000, 'workers': 1, 'seconds': 0.029436100012389943, 'cpu_percent': 5.260702373070702, 'peak_mb': 232.25390625, 'clusters': 415, 'n_seeds': 717, 'empty_modes': 1, 'repeats': 7, 'min_seconds': 0.029352800018386915, 'max_seconds': 0.029945299989776686, 'speedup': 1.0}
+2026-12-16 00:08:06,352 Benchmark {'version': 'V3', 'n': 1000, 'workers': 1, 'seconds': 0.39052640000591055, 'cpu_percent': 4.921555617677465, 'peak_mb': 227.05078125, 'clusters': 415, 'n_seeds': 717, 'empty_modes': 1, 'repeats': 3, 'min_seconds': 0.37429350000456907, 'max_seconds': 0.40971259999787435, 'speedup': 0.07537544199814515}
+2026-12-16 00:08:06,601 Benchmark {'version': 'V2', 'n': 1000, 'workers': 1, 'seconds': 0.0045452000049408525, 'cpu_percent': 4.943178693344095, 'peak_mb': 227.12890625, 'clusters': 415, 'n_seeds': 717, 'empty_modes': 1, 'repeats': 44, 'min_seconds': 0.0042212000116705894, 'max_seconds': 0.005496600002516061, 'speedup': 6.4763046687475745}
+2026-12-16 00:08:06,853 Benchmark {'version': 'V2', 'n': 1000, 'workers': 2, 'seconds': 0.008509350009262562, 'cpu_percent': 6.065652683035822, 'peak_mb': 227.23828125, 'clusters': 415, 'n_seeds': 717, 'empty_modes': 1, 'repeats': 24, 'min_seconds': 0.007677399989916012, 'max_seconds': 0.009638199990149587, 'speedup': 3.4592653939899387}
+2026-12-16 00:08:07,094 Benchmark {'version': 'V2', 'n': 1000, 'workers': 4, 'seconds': 0.009646400023484603, 'cpu_percent': 5.734646439523775, 'peak_mb': 227.30078125, 'clusters': 415, 'n_seeds': 717, 'empty_modes': 1, 'repeats': 21, 'min_seconds': 0.008721799997147173, 'max_seconds': 0.010523200005991384, 'speedup': 3.0515114385393938}
+2026-12-16 00:08:07,340 Benchmark {'version': 'V2', 'n': 1000, 'workers': 8, 'seconds': 0.013381099997786805, 'cpu_percent': 5.772919753734332, 'peak_mb': 227.31640625, 'clusters': 415, 'n_seeds': 717, 'empty_modes': 1, 'repeats': 15, 'min_seconds': 0.012358999985735863, 'max_seconds': 0.015071899979375303, 'speedup': 2.199826622419576}
+2026-12-16 00:08:08,272 Benchmark {'version': 'V1', 'n': 5000, 'workers': 1, 'seconds': 0.29687679998460226, 'cpu_percent': 4.998647944652557, 'peak_mb': 258.375, 'clusters': 588, 'n_seeds': 1587, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.2963537000177894, 'max_seconds': 0.2974417000077665, 'speedup': 1.0}
+2026-12-16 00:08:12,242 Benchmark {'version': 'V3', 'n': 5000, 'workers': 1, 'seconds': 1.3174728999729268, 'cpu_percent': 5.001663918609531, 'peak_mb': 228.01953125, 'clusters': 588, 'n_seeds': 1587, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 1.258447400003206, 'max_seconds': 1.3601760999881662, 'speedup': 0.22533806956537997}
+2026-12-16 00:08:12,507 Benchmark {'version': 'V2', 'n': 5000, 'workers': 1, 'seconds': 0.022023449986591004, 'cpu_percent': 4.946011038798675, 'peak_mb': 229.71875, 'clusters': 588, 'n_seeds': 1587, 'empty_modes': 0, 'repeats': 10, 'min_seconds': 0.020861700002569705, 'max_seconds': 0.024036399991018698, 'speedup': 13.480031519373938}
+2026-12-16 00:08:12,775 Benchmark {'version': 'V2', 'n': 5000, 'workers': 2, 'seconds': 0.031862600008025765, 'cpu_percent': 6.334878930792071, 'peak_mb': 229.86328125, 'clusters': 588, 'n_seeds': 1587, 'empty_modes': 0, 'repeats': 7, 'min_seconds': 0.03080720000434667, 'max_seconds': 0.03253320002113469, 'speedup': 9.317406611821475}
+2026-12-16 00:08:13,036 Benchmark {'version': 'V2', 'n': 5000, 'workers': 4, 'seconds': 0.03594985000381712, 'cpu_percent': 6.840154095451334, 'peak_mb': 229.95703125, 'clusters': 588, 'n_seeds': 1587, 'empty_modes': 0, 'repeats': 6, 'min_seconds': 0.03494690000661649, 'max_seconds': 0.03831329999957234, 'speedup': 8.258081743124942}
+2026-12-16 00:08:13,309 Benchmark {'version': 'V2', 'n': 5000, 'workers': 8, 'seconds': 0.04584129998693243, 'cpu_percent': 8.495360473521297, 'peak_mb': 229.9765625, 'clusters': 588, 'n_seeds': 1587, 'empty_modes': 0, 'repeats': 5, 'min_seconds': 0.04410009999992326, 'max_seconds': 0.04758879999280907, 'speedup': 6.476186322578773}
+2026-12-16 00:08:15,621 Benchmark {'version': 'V1', 'n': 10000, 'workers': 1, 'seconds': 0.7532081000099424, 'cpu_percent': 4.923446860300747, 'peak_mb': 259.4375, 'clusters': 623, 'n_seeds': 1882, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.7516821000026539, 'max_seconds': 0.7638790000055451, 'speedup': 1.0}
+2026-12-16 00:08:21,875 Benchmark {'version': 'V3', 'n': 10000, 'workers': 1, 'seconds': 2.0477986999903806, 'cpu_percent': 4.974729522630015, 'peak_mb': 230.37109375, 'clusters': 623, 'n_seeds': 1882, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 2.0460947999963537, 'max_seconds': 2.1092051999876276, 'speedup': 0.36781354535164057}
+2026-12-16 00:08:22,152 Benchmark {'version': 'V2', 'n': 10000, 'workers': 1, 'seconds': 0.045266900007845834, 'cpu_percent': 5.1596355465912636, 'peak_mb': 234.4921875, 'clusters': 623, 'n_seeds': 1882, 'empty_modes': 0, 'repeats': 5, 'min_seconds': 0.04453980000107549, 'max_seconds': 0.04672800001571886, 'speedup': 16.639268425259814}
+2026-12-16 00:08:22,411 Benchmark {'version': 'V2', 'n': 10000, 'workers': 2, 'seconds': 0.05355855000379961, 'cpu_percent': 7.2894458154282065, 'peak_mb': 234.5625, 'clusters': 623, 'n_seeds': 1882, 'empty_modes': 0, 'repeats': 4, 'min_seconds': 0.052790299989283085, 'max_seconds': 0.05429040000308305, 'speedup': 14.063265341509572}
+2026-12-16 00:08:22,669 Benchmark {'version': 'V2', 'n': 10000, 'workers': 4, 'seconds': 0.052747449997696094, 'cpu_percent': 6.64890473291787, 'peak_mb': 234.55859375, 'clusters': 623, 'n_seeds': 1882, 'empty_modes': 0, 'repeats': 4, 'min_seconds': 0.051454000000376254, 'max_seconds': 0.05441640000208281, 'speedup': 14.279516830535714}
+2026-12-16 00:08:22,974 Benchmark {'version': 'V2', 'n': 10000, 'workers': 8, 'seconds': 0.06513835000805557, 'cpu_percent': 7.794704091294362, 'peak_mb': 234.68359375, 'clusters': 623, 'n_seeds': 1882, 'empty_modes': 0, 'repeats': 4, 'min_seconds': 0.06442680000327528, 'max_seconds': 0.06575720000546426, 'speedup': 11.563205084513106}
+2026-12-16 00:08:28,665 Benchmark {'version': 'V1', 'n': 20000, 'workers': 1, 'seconds': 1.862607899995055, 'cpu_percent': 5.00169551105161, 'peak_mb': 265.6875, 'clusters': 636, 'n_seeds': 2075, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 1.8545816999976523, 'max_seconds': 1.9211676999984775, 'speedup': 1.0}
+2026-12-16 00:08:36,504 Benchmark {'version': 'V3', 'n': 20000, 'workers': 1, 'seconds': 2.584601599985035, 'cpu_percent': 4.97042889823989, 'peak_mb': 235.703125, 'clusters': 636, 'n_seeds': 2075, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 2.5570613000018056, 'max_seconds': 2.6543107999896165, 'speedup': 0.7206557095708056}
+2026-12-16 00:08:36,813 Benchmark {'version': 'V2', 'n': 20000, 'workers': 1, 'seconds': 0.08877740000025369, 'cpu_percent': 4.973887674953771, 'peak_mb': 241.04296875, 'clusters': 636, 'n_seeds': 2075, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.08844790002331138, 'max_seconds': 0.08965549999265932, 'speedup': 20.98065385998838}
+2026-12-16 00:08:37,111 Benchmark {'version': 'V2', 'n': 20000, 'workers': 2, 'seconds': 0.08655770000768825, 'cpu_percent': 6.045656799616667, 'peak_mb': 240.609375, 'clusters': 636, 'n_seeds': 2075, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.08387479998054914, 'max_seconds': 0.08790369998314418, 'speedup': 21.518685221876435}
+2026-12-16 00:08:37,396 Benchmark {'version': 'V2', 'n': 20000, 'workers': 4, 'seconds': 0.08266729998285882, 'cpu_percent': 5.9816710517134615, 'peak_mb': 240.77734375, 'clusters': 636, 'n_seeds': 2075, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.0825308000203222, 'max_seconds': 0.08283749999827705, 'speedup': 22.531374562629594}
+2026-12-16 00:08:37,710 Benchmark {'version': 'V2', 'n': 20000, 'workers': 8, 'seconds': 0.09138420000090264, 'cpu_percent': 9.182800541305777, 'peak_mb': 240.71484375, 'clusters': 636, 'n_seeds': 2075, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.08726759999990463, 'max_seconds': 0.09346490001189522, 'speedup': 20.382165625749938}
+2026-12-16 00:08:55,448 Benchmark {'version': 'V1', 'n': 50000, 'workers': 1, 'seconds': 5.8782189000048675, 'cpu_percent': 4.931340677962817, 'peak_mb': 272.7890625, 'clusters': 623, 'n_seeds': 2213, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 5.864534499996807, 'max_seconds': 5.952996400010306, 'speedup': 1.0}
+2026-12-16 00:09:06,622 Benchmark {'version': 'V3', 'n': 50000, 'workers': 1, 'seconds': 3.7046874999941792, 'cpu_percent': 4.9622927962143555, 'peak_mb': 242.45703125, 'clusters': 623, 'n_seeds': 2213, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 3.6888114000030328, 'max_seconds': 3.737086199980695, 'speedup': 1.5866976364441274}
+2026-12-16 00:09:07,460 Benchmark {'version': 'V2', 'n': 50000, 'workers': 1, 'seconds': 0.262166000000434, 'cpu_percent': 4.798133401637488, 'peak_mb': 252.203125, 'clusters': 623, 'n_seeds': 2213, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.25818860001163557, 'max_seconds': 0.2772696000174619, 'speedup': 22.421743856927048}
+2026-12-16 00:09:08,238 Benchmark {'version': 'V2', 'n': 50000, 'workers': 2, 'seconds': 0.24211949997697957, 'cpu_percent': 6.154058649978698, 'peak_mb': 252.64453125, 'clusters': 623, 'n_seeds': 2213, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.24124110001139343, 'max_seconds': 0.2527161000180058, 'speedup': 24.278172144597033}
+2026-12-16 00:09:08,960 Benchmark {'version': 'V2', 'n': 50000, 'workers': 4, 'seconds': 0.22804570000153035, 'cpu_percent': 6.654630932705882, 'peak_mb': 252.28125, 'clusters': 623, 'n_seeds': 2213, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.22381349999341182, 'max_seconds': 0.22886559998732992, 'speedup': 25.776495237425745}
+2026-12-16 00:09:09,731 Benchmark {'version': 'V2', 'n': 50000, 'workers': 8, 'seconds': 0.24302230001194403, 'cpu_percent': 6.140216378355174, 'peak_mb': 252.5546875, 'clusters': 623, 'n_seeds': 2213, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.23369799999636598, 'max_seconds': 0.24833279999438673, 'speedup': 24.187981513284853}
+2026-12-16 00:10:26,175 Benchmark {'version': 'V1', 'n': 100000, 'workers': 1, 'seconds': 25.229191000020364, 'cpu_percent': 4.948411989172617, 'peak_mb': 278.48828125, 'clusters': 608, 'n_seeds': 2282, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 24.85340510000242, 'max_seconds': 26.31413600000087, 'speedup': 1.0}
+2026-12-16 00:10:41,743 Benchmark {'version': 'V3', 'n': 100000, 'workers': 1, 'seconds': 5.186664599983487, 'cpu_percent': 4.974633125192299, 'peak_mb': 252.6640625, 'clusters': 608, 'n_seeds': 2282, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 5.085518800013233, 'max_seconds': 5.2437027000123635, 'speedup': 4.864241848239172}
+2026-12-16 00:10:43,611 Benchmark {'version': 'V2', 'n': 100000, 'workers': 1, 'seconds': 0.6040311000251677, 'cpu_percent': 4.7940942019343336, 'peak_mb': 268.9296875, 'clusters': 608, 'n_seeds': 2282, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.6000671999936458, 'max_seconds': 0.6206283000065014, 'speedup': 41.76803313433557}
+2026-12-16 00:10:45,229 Benchmark {'version': 'V2', 'n': 100000, 'workers': 2, 'seconds': 0.5223599000019021, 'cpu_percent': 6.523716151612303, 'peak_mb': 260.55078125, 'clusters': 608, 'n_seeds': 2282, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.5211736999917775, 'max_seconds': 0.5368530999985524, 'speedup': 48.29848347839965}
+2026-12-16 00:10:46,723 Benchmark {'version': 'V2', 'n': 100000, 'workers': 4, 'seconds': 0.4937542999978177, 'cpu_percent': 7.281013829611318, 'peak_mb': 262.35546875, 'clusters': 608, 'n_seeds': 2282, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.46212770001147874, 'max_seconds': 0.502993800007971, 'speedup': 51.09665070285337}
+2026-12-16 00:10:48,145 Benchmark {'version': 'V2', 'n': 100000, 'workers': 8, 'seconds': 0.460443000018131, 'cpu_percent': 8.51728994960038, 'peak_mb': 259.8984375, 'clusters': 608, 'n_seeds': 2282, 'empty_modes': 0, 'repeats': 3, 'min_seconds': 0.4563015000021551, 'max_seconds': 0.46795610000845045, 'speedup': 54.793299059876915}
+2026-12-16 00:10:48,149 Completed all six experiments.
+{
+  "n": 107967,
+  "bandwidth": 500.0,
+  "seeds": 2283,
+  "clusters_v2": 607,
+  "clusters_v3": 607,
+  "matched_centers": 607,
+  "seconds_v3": 18.03996590001043,
+  "max_steps_v3": 53,
+  "center_error_max_m": 1.6887144949629254e-08,
+  "center_error_mean_m": 2.0027608223383897e-09,
+  "ari": 1.0,
+  "raw_id_differences": 0,
+  "aligned_differences": 0,
+  "tie_tolerance_m": 1e-07,
+  "possible_v2_ties": 0,
+  "disagreement_reasons": {},
+  "alignment": "minimum total Euclidean center distance, Hungarian assignment",
+  "training_sha256": "d77ad2e4debe911af565b55fe18bd31774adea28ae246794c1e4bad9513c4828"
+}
+{
+  "outside_h": 19019,
+  "distance_quantiles_m": [
+    293.18919611160254,
+    718.4832974199,
+    1620.3909904812895
+  ],
+  "top5_count": 8284,
+  "top_street_counts": {
+    "ONTARIO ST": 188,
+    "OHIO ST": 171,
+    "GRAND AVE": 159,
+    "LA SALLE DR": 153,
+    "DEARBORN ST": 124
+  },
+  "noise": 31487,
+  "peak_shift_m": 1047.5738638972787,
+  "weekday_daily": 303.6513409961686,
+  "weekend_daily": 276.09615384615387,
+  "monthly_daily": {
+    "1": 261.741935483871,
+    "2": 274.10714285714283,
+    "3": 279.0967741935484,
+    "4": 294.26666666666665,
+    "5": 322.0967741935484,
+    "6": 333.6,
+    "7": 313.35483870967744,
+    "8": 325.64516129032256,
+    "9": 298.8666666666667,
+    "10": 288.9032258064516,
+    "11": 280.8666666666667,
+    "12": 275.741935483871
+  },
+  "trace": {
+    "start": [
+      447000.0,
+      4636000.0
+    ],
+    "first": [
+      447047.3363750853,
+      4636171.778368942
+    ],
+    "end": [
+      447927.5954948162,
+      4637048.819690952
+    ],
+    "steps": 53,
+    "support": 293,
+    "displacement": 1400.162899855626,
+    "first_step": 178.1812011485497,
+    "last_step": 0.0
+  }
+}
+[4/5] Rebuilding scientific figures
+Generated 01_pipeline
+Generated 02_principle
+Generated 03_trajectory
+Generated 04_spatial
+Generated 05_density
+Generated 06_clusters
+Generated 07_density3d
+Generated 08_bandwidth_maps
+Generated 09_bandwidth_counts
+Generated 10_bandwidth_metrics
+Generated 11_algorithms
+Generated 12_temporal
+Generated 13_ranking
+Generated 14_runtime
+Generated 15_speedup
+Generated 16_gaussian
+Generated 17_profile
+Generated 18_resources
+Generated cover
+[5/5] Verifying data and outputs
+{'checked_utc': '2026-12-15T16:11:47+00:00', 'raw': 109120, 'samples': 107967, 'centers': 607, 'bandwidths': 8, 'checked_assignments': 863736, 'algorithms': 3, 'strata': 30, 'performance_rows': 36, 'scientific_figures': 18, 'figure_formats': ['png', 'svg', 'pdf'], 'verified': True}
+Completed. See output\ and data\metadata\.
