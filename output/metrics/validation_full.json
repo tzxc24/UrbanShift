@@ -1,0 +1,20 @@
+{
+  "n": 107967,
+  "bandwidth": 500.0,
+  "seeds": 2283,
+  "clusters_v2": 607,
+  "clusters_v3": 607,
+  "matched_centers": 607,
+  "seconds_v3": 4.960331699985545,
+  "max_steps_v3": 53,
+  "center_error_max_m": 1.6887144949629254e-08,
+  "center_error_mean_m": 2.0027608223383897e-09,
+  "ari": 1.0,
+  "raw_id_differences": 0,
+  "aligned_differences": 0,
+  "tie_tolerance_m": 1e-07,
+  "possible_v2_ties": 0,
+  "disagreement_reasons": {},
+  "alignment": "minimum total Euclidean center distance, Hungarian assignment",
+  "training_sha256": "d77ad2e4debe911af565b55fe18bd31774adea28ae246794c1e4bad9513c4828"
+}

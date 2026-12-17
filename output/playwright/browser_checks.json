@@ -1,0 +1,133 @@
+{
+  "tested_utc": "2026-12-16T11:11:00.703371+00:00",
+  "browser": "158.0.8127.108",
+  "channel": "chrome",
+  "n": 107967,
+  "checks": [
+    "本地数据、地图署名、免责声明、热点 CSV、选中区域与排查地图联动",
+    "五种图层、缩放、平移、聚焦、地图选点、三维旋转、高清 PNG",
+    "真实单步、播放暂停、重置、带宽变化、人工验证收敛与自选起点",
+    "逐点种子、线程、迭代、带宽、阈值后端重算与 CSV 导出",
+    "三算法同屏对比、参数调整、后端重算、标签与恢复全年结果",
+    "年、月、小时、周末、天气联合筛选与结果核对、逐月及逐时播放",
+    "性能与版本筛选、历史实验、结果下载",
+    "1366×720 投屏布局、图表联动与无外部请求"
+  ],
+  "blocked_external": [],
+  "errors": [],
+  "runs": [
+    {
+      "params": {
+        "n": 2500,
+        "bandwidth": 500,
+        "max_iter": 24,
+        "tol": 0.75,
+        "workers": 2,
+        "grid": false,
+        "comparison": false,
+        "eps": null,
+        "min_samples": null,
+        "k": null
+      },
+      "scores": [
+        {
+          "algorithm": "Mean Shift",
+          "n": 2500,
+          "clusters": 553,
+          "noise_ratio": 0.0,
+          "silhouette": 0.4266812145166025,
+          "calinski_harabasz": 5253.096701919898,
+          "davies_bouldin": 0.5310926085299533,
+          "silhouette_n": 2000,
+          "seconds": 0.032231399993179366,
+          "capped": 0,
+          "max_steps": 22
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 2500,
+        "bandwidth": 750,
+        "max_iter": 24,
+        "tol": 0.75,
+        "workers": 2,
+        "grid": false,
+        "comparison": false,
+        "eps": null,
+        "min_samples": null,
+        "k": null
+      },
+      "scores": [
+        {
+          "algorithm": "Mean Shift",
+          "n": 2500,
+          "clusters": 289,
+          "noise_ratio": 0.0,
+          "silhouette": 0.35905260231012054,
+          "calinski_harabasz": 3721.1971276749596,
+          "davies_bouldin": 0.693856069731716,
+          "silhouette_n": 2000,
+          "seconds": 0.043193999998038635,
+          "capped": 0,
+          "max_steps": 22
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 3200,
+        "bandwidth": 650,
+        "max_iter": 300,
+        "tol": 0.65,
+        "workers": 4,
+        "grid": true,
+        "comparison": true,
+        "eps": 210,
+        "min_samples": 4,
+        "k": 55
+      },
+      "scores": [
+        {
+          "algorithm": "Mean Shift",
+          "n": 3200,
+          "clusters": 347,
+          "noise_ratio": 0.0,
+          "silhouette": 0.38566666531092764,
+          "calinski_harabasz": 5107.739854914935,
+          "davies_bouldin": 0.7005380841242306,
+          "silhouette_n": 2000,
+          "seconds": 0.029580599977634847,
+          "capped": 0,
+          "max_steps": 22
+        },
+        {
+          "algorithm": "K-means",
+          "n": 3200,
+          "clusters": 55,
+          "noise_ratio": 0.0,
+          "silhouette": 0.3645654611101894,
+          "calinski_harabasz": 4514.210696510513,
+          "davies_bouldin": 0.82522035768694,
+          "silhouette_n": 2000,
+          "seconds": 0.024426899995887652,
+          "capped": 0,
+          "max_steps": 22
+        },
+        {
+          "algorithm": "DBSCAN",
+          "n": 3200,
+          "clusters": 184,
+          "noise_ratio": 0.6103125,
+          "silhouette": 0.6418138672263577,
+          "calinski_harabasz": 5792.551007925881,
+          "davies_bouldin": 0.31701030547328657,
+          "silhouette_n": 1247,
+          "seconds": 0.02154570000129752,
+          "capped": 0,
+          "max_steps": 0
+        }
+      ]
+    }
+  ]
+}
