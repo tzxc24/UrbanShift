@@ -1,0 +1,15 @@
+D:\CodexWork\UrbanShift\tmp\offline_test\UrbanShift\runtime D:\CodexWork\UrbanShift\tmp\offline_test\UrbanShift\runtime\Lib\site-packages\sklearn\__init__.py D:\CodexWork\UrbanShift\tmp\offline_test\UrbanShift\runtime\Lib\site-packages\fastapi\__init__.py
+
+{'checked_utc': '2026-12-16T04:26:07+00:00', 'raw': 109120, 'samples': 107967, 'centers': 607, 'bandwidths': 8, 'checked_assignments': 863736, 'algorithms': 3, 'strata': 30, 'performance_rows': 36, 'scientific_figures': 18, 'figure_formats': ['png', 'svg', 'pdf'], 'verified': True}
+
+{'service': 'UrbanShift', 'ready': True}
+PASS 本地数据、地图署名、免责声明、热点 CSV
+PASS 五种图层、缩放、平移、聚焦、地图选点、三维旋转、高清 PNG
+PASS 真实单步、播放暂停、重置、带宽变化、人工验证收敛与自选起点
+PASS 逐点种子、线程、迭代、带宽、阈值后端重算与 CSV 导出
+PASS 三算法同屏对比、参数调整、后端重算、标签与恢复全年结果
+PASS 年、月、小时、周末、天气联合筛选与结果核对、逐月及逐时播放
+PASS 性能与版本筛选、历史实验、结果下载
+PASS 1366×720 投屏布局、图表联动与无外部请求
+
+Browser smoke test passed on unpacked copy 2026-12-16T04:26:28.798769+00:00

@@ -1,0 +1,1 @@
+打开 output/8min 的 12 页课件和配套讲稿。系统启动方式见 README.md。

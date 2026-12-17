@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-16T04:27:32.231670+00:00",
+  "params": {
+    "n": 107967,
+    "grid": true,
+    "bandwidth": 500,
+    "workers": 4,
+    "max_iter": 300,
+    "tol": 0.5
+  },
+  "api_http": 200,
+  "scores": {
+    "n": 107967,
+    "clusters": 607,
+    "noise_ratio": 0.0,
+    "silhouette": 0.40433003424495917,
+    "calinski_harabasz": 153657.61011431244,
+    "davies_bouldin": 0.7231288408462212,
+    "silhouette_n": 2000,
+    "seconds": 0.4664208000176586,
+    "capped": 0,
+    "max_steps": 53
+  },
+  "all_labels_equal": true,
+  "max_center_error_m": 0.0
+}
