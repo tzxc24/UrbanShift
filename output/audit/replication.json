@@ -1,0 +1,80 @@
+{
+  "checked_utc": "2026-12-16T11:13:12+00:00",
+  "raw": 109120,
+  "samples": 107967,
+  "centers": 607,
+  "bandwidths": 8,
+  "checked_assignments": 863736,
+  "algorithms": 3,
+  "strata": 30,
+  "performance_rows": 36,
+  "scientific_figures": 18,
+  "figure_formats": [
+    "png",
+    "svg",
+    "pdf"
+  ],
+  "verified": true,
+  "exit_code": 0,
+  "elapsed_seconds": 327.5105787,
+  "identical_files": [
+    "output/排查候选清单.csv",
+    "output/排查演示.html",
+    "data/processed/training_samples.csv",
+    "output/models/trajectories.json",
+    "output/tables/bandwidth_centers.csv",
+    "output/tables/bandwidth_labels.csv",
+    "output/tables/clusters.csv",
+    "output/tables/comparison_centers.csv",
+    "output/tables/full_center_match.csv",
+    "output/tables/full_disagreements.csv",
+    "output/tables/gaussian.csv",
+    "output/tables/hotspots.csv",
+    "output/tables/real_subset.csv",
+    "output/tables/temporal_centers.csv"
+  ],
+  "non_timing_matches": {
+    "output/tables/temporal.csv": {
+      "rows": 30,
+      "varying_columns": [
+        "seconds"
+      ]
+    },
+    "output/metrics/bandwidth.csv": {
+      "rows": 8,
+      "varying_columns": [
+        "seconds"
+      ]
+    },
+    "output/metrics/comparison.csv": {
+      "rows": 3,
+      "varying_columns": [
+        "seconds"
+      ]
+    },
+    "output/metrics/performance.csv": {
+      "rows": 36,
+      "varying_columns": [
+        "cpu_percent",
+        "max_seconds",
+        "min_seconds",
+        "peak_mb",
+        "repeats",
+        "seconds",
+        "speedup"
+      ]
+    },
+    "output/metrics/validation.csv": {
+      "rows": 6,
+      "varying_columns": [
+        "seconds"
+      ]
+    }
+  },
+  "comparison_base": "独立解压副本，增加总览跳转前的演示页模板。",
+  "individual_timing_runs": {
+    "configs": 36,
+    "original": 228,
+    "reproduction": 184
+  }
+}

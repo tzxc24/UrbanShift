@@ -1,0 +1,101 @@
+{
+  "attribution": "City of Chicago · Chicago Data Portal",
+  "portal_terms": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+  "road_map": "https://data.cityofchicago.org/d/6imu-meau",
+  "road_source": "https://data.cityofchicago.org/d/pr57-gg9e",
+  "road_map_metadata": "https://data.cityofchicago.org/api/views/6imu-meau.json",
+  "source_field": "modifyingViewUid",
+  "community_areas": "https://data.cityofchicago.org/d/igwz-8jzy",
+  "road_time_period": "August 2016",
+  "road_date_note": "Chicago metadata time period. Historical reference only, not a 2025 street inventory.",
+  "processing": "WGS84 to EPSG:26916; integer metres; dissolve community areas; simplify boundaries 5–6 m, roads 1.8 m. Major display classes 1/2; local 3/4/5/7/9. Only status N for roads; class RIV channel lines separate. Cartographic use only.",
+  "input_features": 56338,
+  "retained_road_features": 53692,
+  "communities": 77,
+  "output_lines": {
+    "major": 196,
+    "roads": 7924,
+    "rivers": 15
+  },
+  "sha256": "14af7a65b730cdd279563dc8f91df1ed466823b57c903f9c24ed8a26e4631c0a",
+  "pages": [
+    {
+      "url": "https://data.cityofchicago.org/resource/igwz-8jzy.json?%24limit=100",
+      "rows": 77,
+      "sha256": "e6cd62bdca991d66468e2e389ef6749cd81773facc7ce1b471a0ec83084b51c1",
+      "fetched_utc": "2026-12-15T15:56:27.755388+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=0",
+      "rows": 5000,
+      "sha256": "17216670ddc1df1b906d8a20b1aac4438ae56bdc4b4df497765b95d3caf769f0",
+      "fetched_utc": "2026-12-15T15:56:18.212100+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=5000",
+      "rows": 5000,
+      "sha256": "8af0a0449ee5a3f2ef521e9c04dd82b886d0adb8adb4d7f578c65c73283d3b52",
+      "fetched_utc": "2026-12-15T15:56:22.689319+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=10000",
+      "rows": 5000,
+      "sha256": "c4c04b67aa1602bc8d60f4f4f02749ec70928758737638f244fc1653da7bf039",
+      "fetched_utc": "2026-12-15T15:56:30.362469+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=15000",
+      "rows": 5000,
+      "sha256": "3966296464e551b1619de50f560cda56f3ead8aaf6a0430a91d138143c11d473",
+      "fetched_utc": "2026-12-15T15:56:26.560700+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=20000",
+      "rows": 5000,
+      "sha256": "5e9f33d68833caa87759666caae569f20443eca48068082e3a3c6ad6236a33a5",
+      "fetched_utc": "2026-12-15T15:56:37.195192+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=25000",
+      "rows": 5000,
+      "sha256": "1105ed4a2e1a8b2bd8a8ae620d00431d189cc0646d49bfdfa1118410ff43918a",
+      "fetched_utc": "2026-12-15T15:56:31.870767+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=30000",
+      "rows": 5000,
+      "sha256": "884b175ac8b337dad3f60618d9f922d00dd27437d0d68d605d53527f489c24a0",
+      "fetched_utc": "2026-12-15T15:56:33.042769+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=35000",
+      "rows": 5000,
+      "sha256": "a9448ac1a48d986a7b724cedccc131f24c0974d72c46706138703b94c7b22c94",
+      "fetched_utc": "2026-12-15T15:56:34.920850+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=40000",
+      "rows": 5000,
+      "sha256": "1ed56058ac517d078f5f78ced8591af0ba0887557f6fe3526d3f18cc954e512e",
+      "fetched_utc": "2026-12-15T15:56:43.607760+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=45000",
+      "rows": 5000,
+      "sha256": "e851a1ca8ab15748dbc5175bae7bf78544235212b5bebeff21aafb58e1855379",
+      "fetched_utc": "2026-12-15T15:56:37.385370+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=50000",
+      "rows": 5000,
+      "sha256": "c6cb31d57badf553c0e3495a9904f99c819e260d0764fcfa1ebec65cac2fed51",
+      "fetched_utc": "2026-12-15T15:56:43.633436+00:00"
+    },
+    {
+      "url": "https://data.cityofchicago.org/resource/pr57-gg9e.json?%24select=objectid%2Cthe_geom%2Cclass%2Cstatus%2Cstreet_nam%2Cstreet_typ&%24limit=5000&%24order=objectid&%24offset=55000",
+      "rows": 1338,
+      "sha256": "7ef7d310abb0a21bdc722f267997df6e496cc11b07d695f1ed7d5954e412da4e",
+      "fetched_utc": "2026-12-15T15:56:39.296612+00:00"
+    }
+  ]
+}

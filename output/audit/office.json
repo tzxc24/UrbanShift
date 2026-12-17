@@ -1,0 +1,19 @@
+{
+  "pptx_sha256": "1396cc26bce2a797a208f6e6c9b6198b725dd5f95fb2e62f06ecf0bb0322b740",
+  "slides": 22,
+  "native_tables": 8,
+  "editable_charts": 2,
+  "embedded_workbooks": 2,
+  "notes": 22,
+  "text_runs": 325,
+  "第32组_实验报告.docx": {
+    "tables": 10,
+    "graphics": 11,
+    "native_math": 8
+  },
+  "第32组_课堂汇报讲稿.docx": {
+    "tables": 0,
+    "graphics": 0,
+    "native_math": 0
+  }
+}
