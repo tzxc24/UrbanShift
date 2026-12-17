@@ -1,0 +1,6 @@
+2026-12-15 23:59:58,235 missing_id removed=0 remaining=109120
+2026-12-15 23:59:58,264 duplicate_id removed=0 remaining=109120
+2026-12-15 23:59:58,299 invalid_date_or_year removed=0 remaining=109120
+2026-12-15 23:59:58,419 missing_coordinate removed=1142 remaining=107978
+2026-12-15 23:59:58,455 outside_bbox removed=11 remaining=107967
+2026-12-15 23:59:59,176 training=107967 sha256=d77ad2e4debe911af565b55fe18bd31774adea28ae246794c1e4bad9513c4828

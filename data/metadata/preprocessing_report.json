@@ -1,0 +1,188 @@
+{
+  "raw_rows": 109120,
+  "missing_raw": {
+    "crash_record_id": 0,
+    "crash_date_est_i": 102294,
+    "crash_date": 0,
+    "posted_speed_limit": 0,
+    "weather_condition": 0,
+    "lighting_condition": 0,
+    "first_crash_type": 0,
+    "roadway_surface_cond": 0,
+    "crash_type": 0,
+    "intersection_related_i": 84009,
+    "street_no": 0,
+    "street_direction": 0,
+    "street_name": 0,
+    "num_units": 0,
+    "crash_month": 0,
+    "injuries_total": 215,
+    "injuries_fatal": 215,
+    "crash_hour": 0,
+    "crash_day_of_week": 0,
+    "latitude": 1142,
+    "longitude": 1142
+  },
+  "steps": [
+    {
+      "reason": "missing_id",
+      "removed": 0,
+      "remaining": 109120
+    },
+    {
+      "reason": "duplicate_id",
+      "removed": 0,
+      "remaining": 109120
+    },
+    {
+      "reason": "invalid_date_or_year",
+      "removed": 0,
+      "remaining": 109120
+    },
+    {
+      "reason": "missing_coordinate",
+      "removed": 1142,
+      "remaining": 107978
+    },
+    {
+      "reason": "outside_bbox",
+      "removed": 11,
+      "remaining": 107967
+    }
+  ],
+  "bbox_wgs84": [
+    -87.96,
+    41.63,
+    -87.5,
+    42.04
+  ],
+  "crs": "EPSG:26916",
+  "source_crs": "EPSG:4326",
+  "timezone": "Chicago local wall time (floating timestamp)",
+  "processed_utc": "2026-12-15T15:59:58+00:00",
+  "invalid_counts": {
+    "injuries_total": 0,
+    "injuries_fatal": 0,
+    "posted_speed_limit": 0,
+    "num_units": 0
+  },
+  "time_fields_repaired": {
+    "crash_month": 0,
+    "crash_hour": 0,
+    "crash_day_of_week": 0
+  },
+  "training_rows": 107967,
+  "unique_ids": 107967,
+  "repeated_locations_retained": 36818,
+  "unique_locations": 71149,
+  "date_range": [
+    "2025-01-01 00:00:00",
+    "2025-12-31 23:52:00"
+  ],
+  "missing_training": {
+    "crash_record_id": 0,
+    "crash_date_est_i": 101195,
+    "crash_date": 0,
+    "posted_speed_limit": 0,
+    "weather_condition": 0,
+    "lighting_condition": 0,
+    "first_crash_type": 0,
+    "roadway_surface_cond": 0,
+    "crash_type": 0,
+    "intersection_related_i": 83029,
+    "street_no": 0,
+    "street_direction": 0,
+    "street_name": 0,
+    "num_units": 0,
+    "crash_month": 0,
+    "injuries_total": 214,
+    "injuries_fatal": 214,
+    "crash_hour": 0,
+    "crash_day_of_week": 0,
+    "latitude": 0,
+    "longitude": 0,
+    "x_m": 0,
+    "y_m": 0,
+    "weekday_iso": 0,
+    "is_weekend": 0,
+    "is_weekday": 0
+  },
+  "known_injury_sum": 24782,
+  "known_fatal_sum": 92,
+  "bounds_m": [
+    422162.91502382734,
+    4610460.626983628,
+    456353.59911495954,
+    4652519.886997624
+  ],
+  "features": {
+    "crash_month": {
+      "1": 8114,
+      "2": 7675,
+      "3": 8652,
+      "4": 8828,
+      "5": 9985,
+      "6": 10008,
+      "7": 9714,
+      "8": 10095,
+      "9": 8966,
+      "10": 8956,
+      "11": 8426,
+      "12": 8548
+    },
+    "crash_hour": {
+      "0": 2310,
+      "1": 2032,
+      "2": 1774,
+      "3": 1434,
+      "4": 1227,
+      "5": 1471,
+      "6": 2290,
+      "7": 4934,
+      "8": 6330,
+      "9": 5004,
+      "10": 4986,
+      "11": 5433,
+      "12": 6036,
+      "13": 6467,
+      "14": 7235,
+      "15": 8606,
+      "16": 8366,
+      "17": 7799,
+      "18": 6229,
+      "19": 4738,
+      "20": 3905,
+      "21": 3502,
+      "22": 3060,
+      "23": 2799
+    },
+    "is_weekend": {
+      "0": 79253,
+      "1": 28714
+    },
+    "weather_condition": {
+      "BLOWING SAND, SOIL, DIRT": 13,
+      "BLOWING SNOW": 75,
+      "CLEAR": 84781,
+      "CLOUDY/OVERCAST": 3017,
+      "FOG/SMOKE/HAZE": 63,
+      "FREEZING RAIN/DRIZZLE": 582,
+      "OTHER": 468,
+      "RAIN": 6496,
+      "SEVERE CROSS WIND GATE": 11,
+      "SLEET/HAIL": 128,
+      "SNOW": 3526,
+      "UNKNOWN": 8807
+    },
+    "lighting_condition": {
+      "DARKNESS": 4514,
+      "DARKNESS, LIGHTED ROAD": 22313,
+      "DAWN": 1691,
+      "DAYLIGHT": 69844,
+      "DUSK": 2784,
+      "UNKNOWN": 6821
+    }
+  },
+  "raw_sha256": "4d2b2c2f4d0a0cff49617bf611005df19de0fbc30cd70befb163cb833d9ef5a9",
+  "sha256": "d77ad2e4debe911af565b55fe18bd31774adea28ae246794c1e4bad9513c4828"
+}
